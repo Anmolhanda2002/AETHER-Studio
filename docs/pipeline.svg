@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" fill="none">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00F0FF"/><stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <style>
+      .h { font: 700 14px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .m { font: 500 11px Consolas, 'SFMono-Regular', Menlo, monospace; }
+      .n { font: 800 12px Consolas, 'SFMono-Regular', Menlo, monospace; }
+      /* 8s loop: each stage lights up in turn */
+      .st { animation: lit 8s ease-in-out infinite; }
+      .s2 { animation-delay: 1.2s; } .s3 { animation-delay: 2.4s; } .s4 { animation-delay: 3.6s; } .s5 { animation-delay: 4.8s; }
+      @keyframes lit { 0%,100% { stroke: #ffffff; stroke-opacity: .12; } 8%,22% { stroke: #00F0FF; stroke-opacity: 1; } }
+      .bar { animation: fill 8s cubic-bezier(.5,0,.3,1) infinite; }
+      @keyframes fill { 0% { width: 0; } 70%,100% { width: 920px; } }
+      .wire { stroke-dasharray: 4 6; animation: flow 1s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -20; } }
+    </style>
+  </defs>
+  <rect width="1000" height="300" rx="22" fill="#070910"/>
+
+  <!-- connectors -->
+  <g stroke="#00F0FF" stroke-opacity="0.5" stroke-width="1.5">
+    <path class="wire" d="M206 98 H236"/>
+    <path class="wire" d="M402 98 H432"/>
+    <path class="wire" d="M598 98 H628"/>
+    <path class="wire" d="M794 98 H824"/>
+  </g>
+  <path class="wire" d="M515 136 V196 H628" stroke="#8B5CF6" stroke-opacity="0.7" stroke-width="1.5"/>
+
+  <!-- stages -->
+  <g>
+    <rect class="st" x="40" y="60" width="166" height="76" rx="14" fill="#0E1220" stroke-width="1.6"/>
+    <text x="58" y="84" class="n" fill="#00F0FF">01</text>
+    <text x="58" y="106" class="h" fill="#fff">Prompt + style</text>
+    <text x="58" y="124" class="m" fill="#94A3B8">ratio · seed · CFG</text>
+
+    <rect class="st s2" x="236" y="60" width="166" height="76" rx="14" fill="#0E1220" stroke-width="1.6"/>
+    <text x="254" y="84" class="n" fill="#00F0FF">02</text>
+    <text x="254" y="106" class="h" fill="#fff">Magic Enhance</text>
+    <text x="254" y="124" class="m" fill="#94A3B8">optional tokens</text>
+
+    <rect class="st s3" x="432" y="60" width="166" height="76" rx="14" fill="#0E1220" stroke-width="1.6"/>
+    <text x="450" y="84" class="n" fill="#00F0FF">03</text>
+    <text x="450" y="106" class="h" fill="#fff">Pace check</text>
+    <text x="450" y="124" class="m" fill="#94A3B8">≥45s since last?</text>
+
+    <rect class="st s4" x="628" y="60" width="166" height="76" rx="14" fill="#0E1220" stroke-width="1.6"/>
+    <text x="646" y="84" class="n" fill="#00F0FF">04</text>
+    <text x="646" y="106" class="h" fill="#fff">Live render</text>
+    <text x="646" y="124" class="m" fill="#94A3B8">Pollinations · −2 cr</text>
+
+    <rect class="st s5" x="824" y="60" width="136" height="76" rx="14" fill="#0E1220" stroke-width="1.6"/>
+    <text x="842" y="84" class="n" fill="#00F0FF">05</text>
+    <text x="842" y="106" class="h" fill="#fff">Save</text>
+    <text x="842" y="124" class="m" fill="#94A3B8">history · toast</text>
+  </g>
+
+  <!-- fallback branch -->
+  <rect x="628" y="174" width="332" height="44" rx="12" fill="#120F22" stroke="#8B5CF6" stroke-opacity="0.6"/>
+  <text x="646" y="201" class="m" fill="#C4B5FD">too soon / no response → style sample · 0 credits</text>
+  <text x="530" y="168" class="m" fill="#8B5CF6">no</text>
+  <text x="604" y="90" class="m" fill="#00F0FF">yes</text>
+
+  <!-- progress -->
+  <rect x="40" y="250" width="920" height="8" rx="4" fill="#fff" fill-opacity="0.07"/>
+  <rect class="bar" x="40" y="250" width="920" height="8" rx="4" fill="url(#brand)"/>
+  <text x="40" y="240" class="m" fill="#64748B">Allocating tensors → Latent noise → Denoising → Micro-textures → Upscale</text>
+</svg>

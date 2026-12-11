@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="96" viewBox="0 0 900 96" fill="none">
+  <defs>
+    <linearGradient id="g" x1="24" y1="0" x2="876" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00F0FF"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#00F0FF"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00F0FF" stop-opacity="0.18"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .num { font: 700 15px Consolas, 'SFMono-Regular', Menlo, monospace; letter-spacing: 2px; }
+      .t { font: 800 34px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -0.5px; }
+      .s { font: 400 15px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .in { opacity: 0; animation: in .8s ease-out .1s forwards; }
+      .in2 { opacity: 0; animation: in .8s ease-out .35s forwards; }
+      @keyframes in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+      .line { animation: grow 1.4s cubic-bezier(.2,.7,.2,1) .2s both, slide 6s linear 1.6s infinite; }
+      @keyframes grow { from { stroke-dashoffset: 860; } to { stroke-dashoffset: 0; } }
+      @keyframes slide { to { stroke-dashoffset: -1720; } }
+      .dot { animation: pulse 2s ease-in-out infinite; transform-origin: 22px 40px; }
+      @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: .4; } }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="900" height="96" rx="16" fill="#0B0E18"/>
+  <rect x="0" y="0" width="900" height="96" rx="16" fill="url(#fade)"/>
+  <circle class="dot" cx="22" cy="40" r="5" fill="#00F0FF"/>
+  <g class="in"><text x="40" y="32" class="num" fill="#00F0FF">03</text>
+  <text x="40" y="66" class="t" fill="#F1F5F9">Features</text></g>
+  <g class="in2"><text x="876" y="64" class="s" fill="#94A3B8" text-anchor="end">Everything the platform can do</text></g>
+  <path class="line" d="M24 84 H876" stroke="url(#g)" stroke-width="3" stroke-linecap="round" stroke-dasharray="852 852"/>
+</svg>

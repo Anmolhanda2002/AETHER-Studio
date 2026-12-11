@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#05070C"/>
+      <stop offset="1" stop-color="#0B0E18"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00F0FF"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="text" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00F0FF">
+        <animate attributeName="stop-color" values="#00F0FF;#8B5CF6;#00F0FF" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="1" stop-color="#8B5CF6">
+        <animate attributeName="stop-color" values="#8B5CF6;#00F0FF;#8B5CF6" dur="6s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <radialGradient id="orbA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00F0FF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#00F0FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <clipPath id="card"><rect width="1200" height="360" rx="24"/></clipPath>
+    <style>
+      .orb-a { animation: driftA 12s ease-in-out infinite; }
+      .orb-b { animation: driftB 14s ease-in-out infinite; }
+      @keyframes driftA { 0%,100% { transform: translate(0,0); } 50% { transform: translate(120px,40px); } }
+      @keyframes driftB { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-140px,-30px); } }
+
+      .logo { animation: float 4s ease-in-out infinite; transform-origin: 170px 180px; }
+      @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+      .ring { animation: spin 10s linear infinite; transform-origin: 170px 180px; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      .title { font: 800 64px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -1px; }
+      .tag   { font: 700 16px 'Consolas', 'SFMono-Regular', Menlo, monospace; letter-spacing: 3px; }
+      .sub   { font: 400 22px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .mono  { font: 500 15px 'Consolas', 'SFMono-Regular', Menlo, monospace; }
+
+      .fade1 { opacity: 0; animation: up .9s ease-out .1s forwards; }
+      .fade2 { opacity: 0; animation: up .9s ease-out .4s forwards; }
+      .fade3 { opacity: 0; animation: up .9s ease-out .7s forwards; }
+      @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+      /* typing prompt */
+      .typed { animation: type 9s steps(54) infinite; }
+      @keyframes type { 0% { width: 0; } 45%,85% { width: 486px; } 100% { width: 0; } }
+      .caret { animation: blink 1s step-end infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      /* progress bar */
+      .bar { animation: load 9s ease-in-out infinite; }
+      @keyframes load { 0%,40% { width: 0; } 80%,100% { width: 486px; } }
+
+      .scan { animation: scan 3.5s linear infinite; }
+      @keyframes scan { from { transform: translateX(-200px); } to { transform: translateX(1400px); } }
+      .spark { animation: twinkle 3s ease-in-out infinite; }
+      .spark:nth-of-type(2) { animation-delay: .8s; }
+      .spark:nth-of-type(3) { animation-delay: 1.6s; }
+      .spark:nth-of-type(4) { animation-delay: 2.2s; }
+      @keyframes twinkle { 0%,100% { opacity: .15; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="360" fill="url(#bg)"/>
+    <rect width="1200" height="360" fill="url(#grid)"/>
+    <circle class="orb-a" cx="260" cy="120" r="260" fill="url(#orbA)"/>
+    <circle class="orb-b" cx="1000" cy="260" r="300" fill="url(#orbB)"/>
+    <rect class="scan" x="0" y="0" width="160" height="360" fill="#ffffff" opacity="0.035" transform="skewX(-20)"/>
+
+    <g>
+      <circle class="spark" cx="1080" cy="60" r="2" fill="#00F0FF"/>
+      <circle class="spark" cx="980" cy="110" r="1.6" fill="#ffffff"/>
+      <circle class="spark" cx="1130" cy="170" r="2.2" fill="#8B5CF6"/>
+      <circle class="spark" cx="420" cy="320" r="1.8" fill="#00F0FF"/>
+    </g>
+
+    <!-- Logo -->
+    <g class="logo">
+      <circle class="ring" cx="170" cy="180" r="92" stroke="url(#brand)" stroke-width="2" stroke-dasharray="6 10" opacity="0.7"/>
+      <rect x="100" y="110" width="140" height="140" rx="34" fill="#090B12" stroke="url(#brand)" stroke-width="3"/>
+      <polygon points="170,137 211,207 170,192 129,207" fill="url(#brand)"/>
+      <circle cx="170" cy="174" r="7" fill="#ffffff"/>
+    </g>
+
+    <!-- Text -->
+    <g class="fade1">
+      <text x="300" y="120" class="tag" fill="#00F0FF">NEXT-GEN AI CREATION PLATFORM</text>
+    </g>
+    <g class="fade2">
+      <text x="296" y="190" class="title" fill="#ffffff">AETHER <tspan fill="url(#text)">Studio</tspan></text>
+    </g>
+    <g class="fade3">
+      <text x="300" y="228" class="sub" fill="#94A3B8">Text → Image · Text → Video · Image → Motion</text>
+
+      <!-- Prompt box -->
+      <rect x="300" y="252" width="530" height="66" rx="12" fill="#0E1220" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="318" y="278" class="mono" fill="#64748B">&gt;</text>
+      <clipPath id="typeClip"><rect class="typed" x="336" y="262" width="486" height="24"/></clipPath>
+      <text x="336" y="278" class="mono" fill="#E2E8F0" clip-path="url(#typeClip)">crystal city above a neon ocean, cinematic, 8k</text>
+      <rect class="caret" x="822" y="264" width="2" height="18" fill="#00F0FF"/>
+      <rect x="318" y="298" width="486" height="6" rx="3" fill="#ffffff" fill-opacity="0.08"/>
+      <rect class="bar" x="318" y="298" width="486" height="6" rx="3" fill="url(#brand)"/>
+    </g>
+
+    <!-- Right preview tiles -->
+    <g opacity="0.95">
+      <rect x="880" y="60" width="250" height="150" rx="16" fill="#0E1220" stroke="#ffffff" stroke-opacity="0.12"/>
+      <rect x="892" y="72" width="226" height="126" rx="10" fill="url(#brand)" opacity="0.35">
+        <animate attributeName="opacity" values="0.2;0.55;0.2" dur="4s" repeatCount="indefinite"/>
+      </rect>
+      <text x="906" y="96" class="mono" fill="#ffffff">8K IMAGE</text>
+      <rect x="880" y="226" width="250" height="80" rx="16" fill="#0E1220" stroke="#ffffff" stroke-opacity="0.12"/>
+      <polygon points="904,250 904,282 930,266" fill="#00F0FF"/>
+      <text x="946" y="262" class="mono" fill="#ffffff">60fps VIDEO</text>
+      <text x="946" y="284" class="mono" fill="#64748B">orbit · pan · zoom</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="24" stroke="#ffffff" stroke-opacity="0.08"/>
+</svg>

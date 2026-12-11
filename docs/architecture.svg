@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" fill="none">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00F0FF"/><stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#fff" stroke-opacity="0.035"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .h  { font: 700 15px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .p  { font: 400 12px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .m  { font: 500 11.5px Consolas, 'SFMono-Regular', Menlo, monospace; }
+      .lbl{ font: 700 11px Consolas, 'SFMono-Regular', Menlo, monospace; letter-spacing: 2px; }
+      .wire { stroke-dasharray: 5 6; animation: flow 1.2s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -22; } }
+      .box { animation: breathe 5s ease-in-out infinite; }
+      .b2 { animation-delay: 1.2s; } .b3 { animation-delay: 2.4s; } .b4 { animation-delay: 3.6s; }
+      @keyframes breathe { 0%,100% { stroke-opacity: .25; } 50% { stroke-opacity: .9; } }
+    </style>
+  </defs>
+
+  <rect width="1000" height="560" rx="22" fill="#070910"/>
+  <rect width="1000" height="560" rx="22" fill="url(#grid)"/>
+
+  <!-- Lane labels -->
+  <text x="40" y="44" class="lbl" fill="#64748B">BROWSER</text>
+  <text x="40" y="196" class="lbl" fill="#64748B">UI LAYER</text>
+  <text x="40" y="350" class="lbl" fill="#64748B">SERVICES</text>
+  <text x="40" y="474" class="lbl" fill="#64748B">EXTERNAL</text>
+
+  <!-- Wires (drawn first) -->
+  <g stroke="#00F0FF" stroke-opacity="0.55" stroke-width="1.6">
+    <path id="w1" class="wire" d="M500 112 V150"/>
+    <path id="w2" class="wire" d="M420 178 H300 V214"/>
+    <path id="w3" class="wire" d="M580 178 H700 V214"/>
+    <path id="w4" class="wire" d="M700 296 V330 H500 V364"/>
+    <path id="w5" class="wire" d="M700 296 V330 H820 V364"/>
+    <path id="w6" class="wire" d="M300 296 V330 H180 V364"/>
+    <path id="w7" class="wire" d="M500 430 V478"/>
+    <path id="w9" class="wire" d="M180 430 V478"/>
+  </g>
+
+  <!-- Moving data packets -->
+  <g fill="#00F0FF" filter="url(#glow)">
+    <circle r="3.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2.2s" begin="0.6s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
+    <circle r="3.5" fill="#8B5CF6"><animateMotion dur="2.6s" begin="1s" repeatCount="indefinite"><mpath href="#w5"/></animateMotion></circle>
+    <circle r="3.5" fill="#8B5CF6"><animateMotion dur="2.6s" begin="0.4s" repeatCount="indefinite"><mpath href="#w6"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#w7"/></animateMotion></circle>
+    <circle r="3.5" fill="#8B5CF6"><animateMotion dur="1.4s" begin="0.9s" repeatCount="indefinite"><mpath href="#w9"/></animateMotion></circle>
+  </g>
+
+  <!-- Browser / entry -->
+  <rect class="box" x="380" y="30" width="240" height="82" rx="14" fill="#0E1220" stroke="url(#brand)" stroke-width="1.5"/>
+  <text x="500" y="58" class="h" fill="#fff" text-anchor="middle">index.html → main.tsx</text>
+  <text x="500" y="80" class="m" fill="#00F0FF" text-anchor="middle">React 19 · StrictMode</text>
+  <text x="500" y="98" class="p" fill="#94A3B8" text-anchor="middle">fonts, SEO meta, #root</text>
+
+  <!-- App router -->
+  <rect class="box b2" x="420" y="150" width="160" height="56" rx="12" fill="#101527" stroke="#00F0FF" stroke-width="1.5"/>
+  <text x="500" y="174" class="h" fill="#fff" text-anchor="middle">App.tsx</text>
+  <text x="500" y="193" class="m" fill="#94A3B8" text-anchor="middle">view router + state</text>
+
+  <!-- Landing -->
+  <rect class="box b3" x="170" y="214" width="260" height="82" rx="14" fill="#0E1220" stroke="#00F0FF" stroke-width="1.2"/>
+  <text x="300" y="240" class="h" fill="#fff" text-anchor="middle">Landing site</text>
+  <text x="300" y="260" class="m" fill="#00F0FF" text-anchor="middle">components/landing · 11</text>
+  <text x="300" y="280" class="p" fill="#94A3B8" text-anchor="middle">Hero · Gallery · Pricing · CTA</text>
+
+  <!-- Studio -->
+  <rect class="box b4" x="570" y="214" width="260" height="82" rx="14" fill="#0E1220" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="700" y="240" class="h" fill="#fff" text-anchor="middle">Creation Studio</text>
+  <text x="700" y="260" class="m" fill="#A78BFA" text-anchor="middle">components/app · 9</text>
+  <text x="700" y="280" class="p" fill="#94A3B8" text-anchor="middle">Image · Video · History · Modals</text>
+
+  <!-- Shared -->
+  <rect x="860" y="214" width="110" height="82" rx="14" fill="#0E1220" stroke="#fff" stroke-opacity="0.15"/>
+  <text x="915" y="244" class="h" fill="#fff" text-anchor="middle">common</text>
+  <text x="915" y="264" class="m" fill="#94A3B8" text-anchor="middle">+ player</text>
+  <text x="915" y="282" class="p" fill="#64748B" text-anchor="middle">shared UI</text>
+
+  <!-- Services -->
+  <rect class="box" x="90" y="364" width="180" height="66" rx="12" fill="#101527" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="180" y="391" class="h" fill="#fff" text-anchor="middle">storageService</text>
+  <text x="180" y="412" class="m" fill="#94A3B8" text-anchor="middle">user · credits · history</text>
+
+  <rect class="box b2" x="400" y="364" width="200" height="66" rx="12" fill="#101527" stroke="#00F0FF" stroke-width="1.5"/>
+  <text x="500" y="391" class="h" fill="#fff" text-anchor="middle">aiService</text>
+  <text x="500" y="412" class="m" fill="#94A3B8" text-anchor="middle">render · pace · fallback</text>
+
+  <rect class="box b3" x="730" y="364" width="180" height="66" rx="12" fill="#101527" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="820" y="391" class="h" fill="#fff" text-anchor="middle">promptEnhancer</text>
+  <text x="820" y="412" class="m" fill="#94A3B8" text-anchor="middle">Magic Enhance</text>
+
+  <!-- External -->
+  <rect x="90" y="478" width="180" height="50" rx="12" fill="#0B0E18" stroke="#fff" stroke-opacity="0.12"/>
+  <text x="180" y="508" class="m" fill="#E2E8F0" text-anchor="middle">localStorage</text>
+
+  <rect x="380" y="478" width="240" height="50" rx="12" fill="#0B0E18" stroke="#fff" stroke-opacity="0.12"/>
+  <text x="500" y="500" class="m" fill="#E2E8F0" text-anchor="middle">Pollinations (live images)</text>
+  <text x="500" y="517" class="m" fill="#64748B" text-anchor="middle">Mixkit clips · Unsplash samples</text>
+
+  <rect x="730" y="478" width="180" height="50" rx="12" fill="#0B0E18" stroke="#fff" stroke-opacity="0.12"/>
+  <text x="820" y="508" class="m" fill="#E2E8F0" text-anchor="middle">data/ presets &amp; plans</text>
+</svg>
